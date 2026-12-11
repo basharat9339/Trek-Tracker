@@ -48,8 +48,8 @@ jobs:
       - name: Publish a release (stable download link)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Trek Tracker v1.0 (build ${{ github.run_number }})
+          tag_name: v2.0.${{ github.run_number }}
+          name: Trek Tracker v2.0 (build ${{ github.run_number }})
           body: |
             Trek Tracker - offline trekking and route tracker.
             Developed by Basharat Ahmad Hassan.
