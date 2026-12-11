@@ -5,6 +5,9 @@ on:
     branches: [ kotlin-v2 ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,3 +30,16 @@ jobs:
         with:
           name: TrekTracker-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      - name: Name the APK
+        run: cp app/build/outputs/apk/debug/*.apk TrekTracker2.apk
+
+      - name: Publish a pre-release (does not replace the main app's latest release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: kotlin-v2.${{ github.run_number }}
+          name: Trek Tracker 2 (Kotlin rebuild, build ${{ github.run_number }})
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          make_latest: false
+          files: TrekTracker2.apk
