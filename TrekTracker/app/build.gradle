@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.basharat.trektracker'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.basharat.trektracker'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    // One fixed key, so every new build installs over the old one and your saved treks stay.
+    signingConfigs {
+        trek {
+            storeFile file('trek.keystore')
+            storePassword 'trektracker'
+            keyAlias 'trek'
+            keyPassword 'trektracker'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.trek }
+        release { minifyEnabled false; signingConfig signingConfigs.trek }
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
